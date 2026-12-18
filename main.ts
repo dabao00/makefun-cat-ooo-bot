@@ -1,10 +1,12 @@
 const ENTRY = "My human is on vacation, so I'm in charge now: all meetings are cancelled, the red dot is wanted for questioning, and dinner is at 4 p.m. sharp.";
-// Gate guard: the entry must be one non-blank line within the 200-char cap.
+// Gate guard: the entry must be one non-blank line within the 200-char cap,
+// with no double spaces and no control characters.
 if (
   ENTRY.length === 0 ||
   ENTRY.length > 200 ||
   ENTRY !== ENTRY.trim() ||
-  /[\n\r\t]/.test(ENTRY)
+  ENTRY.includes("  ") ||
+  /[\n\r\t\x00-\x1f\x7f]/.test(ENTRY)
 ) {
   console.error("entry failed the gate guard");
   process.exit(1);
